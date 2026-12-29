@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
+
 android {
     namespace = "dev.friction"
     compileSdk = 36
@@ -16,7 +17,10 @@ android {
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    buildFeatures { compose = true; buildConfig = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     buildTypes {
         create("screenshot") {
             initWith(getByName("debug"))
@@ -29,8 +33,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+
 kotlin { compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
+
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
+
 dependencies {
     implementation(platform(libs.bom))
     implementation("androidx.compose.material3:material3")
