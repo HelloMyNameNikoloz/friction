@@ -34,7 +34,14 @@ class Gate:ComponentActivity(){
                 val active=r
                 if(active==null) LaunchedEffect(Unit){finishAndRemoveTask()}
                 else key(active.attempt?.id,generation.intValue){
-                    Challenge(active){action,ms->store.monitor?.respond(active,action,ms)}
+                    Challenge(active){action,ms->
+                        if(action==-2){
+                            startActivity(android.content.Intent(android.content.Intent.ACTION_MAIN)
+                                .addCategory(android.content.Intent.CATEGORY_HOME)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
+                        store.monitor?.respond(active,action,ms)
+                    }
                 }
             }
         }

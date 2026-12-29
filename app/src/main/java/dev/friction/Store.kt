@@ -63,7 +63,7 @@ data class Attempt(@PrimaryKey val id:String=UUID.randomUUID().toString(),val pk
         val old=pending(pkg)
         val date=today
         val index=old?.number?: (list(date).count{!p.on("individual") || it.pkg==pkg}+1)
-        val d=demand(index,rule.on("progressive",true),rule.num("level",1),rule.num("cap",5),rule.num("questions",1),rule.shield().coerceAtMost(3))
+        val d=demand(index,rule.on("progressive",true),rule.num("level",1),maxOf(rule.num("cap",5),rule.num("level",1)),rule.num("questions",1),rule.shield().coerceAtMost(3))
         val next=old?.copy(level=maxOf(old.level,d.level),needed=maxOf(old.needed,d.count))
             ?:Attempt(pkg=pkg,day=date,number=index,level=d.level,needed=d.count,extra=extra)
         save(next)

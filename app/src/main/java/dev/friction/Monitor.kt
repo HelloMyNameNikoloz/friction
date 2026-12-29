@@ -189,7 +189,7 @@ class Monitor:AccessibilityService(){
         if(store.request.value!==r) return@serial
         val a=r.attempt
         when {
-            action==-2 -> {performGlobalAction(GLOBAL_ACTION_HOME);decline(r)}
+            action==-2 -> {foreground="";decline(r)}
             action==-3 && r.reason.startsWith("Your time") -> intercept(r.pkg,true)
             a==null || !enabled(a.pkg) -> return@serial
             action<=0 && a.solved<a.needed -> {
