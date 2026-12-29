@@ -43,3 +43,9 @@ The opt-in InterceptionTest overwrites protection settings on its test installat
 - [ ] Resize widgets. Test notification channels, Doze, report delay and OEM sleep behavior
 - [ ] Check exports, retention, full deletion, missing apps and restore after a signed upgrade
 - [ ] Measure startup, interception percentiles, CPU, frame timing, database growth and standby drain
+
+## Repeatability
+
+Two full Clock runs passed before the final resource and backup changes. A subsequent run timed out waiting for a correct-answer transition. The test originally matched the first text node for a digit and relied on 100 ms sleeps. It now searches from the keypad end of the layout and waits for each displayed digit. This reduces ambiguity when consecutive digits match. The exact cause of the earlier timeout is unconfirmed. Keep testing rapid keypad input and accessibility focus on hardware.
+
+Another measured API 35 launch logged the Clock start request at 06:48:27.347, the gate start at 06:48:27.509 and its display at 06:48:27.670. That single run took 323 ms from the Clock launch request to the gate display. Android can expose content during this interval. Timing varies by device.

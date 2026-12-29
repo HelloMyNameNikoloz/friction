@@ -34,7 +34,7 @@ class InterceptionTest {
             listOf(n) + (0 until n.childCount).flatMap { n.getChild(it)?.let(::nodes).orEmpty() }
         fun press(key: String) {
             val node =
-                nodes(ui.rootInActiveWindow).firstOrNull {
+                nodes(ui.rootInActiveWindow).lastOrNull {
                     (it.text?.toString() == key || it.contentDescription?.toString() == key) &&
                         it.isClickable
                 }
@@ -43,7 +43,7 @@ class InterceptionTest {
                 return
             }
             val t =
-                nodes(ui.rootInActiveWindow).firstOrNull {
+                nodes(ui.rootInActiveWindow).lastOrNull {
                     it.text?.toString() == (if (key == "Confirm") "✓" else key)
                 } ?: error("No key at stage " + if (key == "Confirm") "confirm" else "input")
             val r = android.graphics.Rect()
@@ -93,9 +93,13 @@ class InterceptionTest {
                 .first { it.matches(Regex("[0-9]+ [−+] [0-9]+")) }
                 .split(" ")
         val answer = parts[0].toInt() + parts[2].toInt() * (if (parts[1] == "+") 1 else -1)
-        answer.toString().forEach {
-            press(it.toString())
-            Thread.sleep(100)
+        answer.toString().forEachIndexed { index, digit ->
+            press(digit.toString())
+            val expected = answer.toString().take(index + 1)
+            waitFor {
+                val visible = nodes(ui.rootInActiveWindow)
+                visible.count { it.text?.toString() == expected } >= if (index == 0) 2 else 1
+            }
         }
         press("Confirm")
         waitFor { s.request.value?.attempt?.solved == 1 }
