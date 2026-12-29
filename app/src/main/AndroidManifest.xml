@@ -5,7 +5,7 @@
   <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
   <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/></intent>
  </queries>
- <application android:name=".Friction" android:label="Friction" android:icon="@mipmap/icon" android:allowBackup="false" android:fullBackupContent="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:localeConfig="@xml/locales">
+ <application android:name=".Friction" android:label="Friction" android:icon="@mipmap/icon" android:allowBackup="false" android:dataExtractionRules="@xml/private_data" android:fullBackupContent="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:localeConfig="@xml/locales">
   <activity android:name=".MainActivity" android:exported="true">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>

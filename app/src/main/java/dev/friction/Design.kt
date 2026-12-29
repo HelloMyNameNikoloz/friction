@@ -86,10 +86,9 @@ fun T(
     m: Modifier = Modifier,
     center: Boolean = false,
 ) {
-    val ctx = LocalContext.current
     val id = remember(s) { translations[s] }
     Text(
-        if (id != null) ctx.getString(id) else s,
+        if (id != null) androidx.compose.ui.res.stringResource(id) else s,
         m,
         color,
         fontSize = size.sp,

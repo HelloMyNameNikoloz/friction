@@ -385,7 +385,7 @@ fun Health() {
     val last by d.s.last.collectAsStateWithLifecycle()
     BoxCard {
         T(if (connected) "Service connected" else "Service disconnected", 20, bold = true)
-        T(ctx.getString(R.string.disclosure), 15, muted)
+        T(androidx.compose.ui.res.stringResource(R.string.disclosure), 15, muted)
         Toggle("I agree to local monitoring", p.on("consent")) { d.s.set("consent", it) }
         if (p.on("consent"))
             Action("Open Accessibility settings") {
